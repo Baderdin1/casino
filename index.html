@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Casino Slot</title>
+
+<style>
+
+body{
+background:#111;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+.slot{
+font-size:60px;
+margin:20px;
+}
+
+button{
+padding:10px 30px;
+font-size:20px;
+background:gold;
+border:none;
+border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🎰 Online Casino</h1>
+
+<h2>الرصيد: <span id="money">100</span>$</h2>
+
+<div class="slot" id="slot">🍒 🍋 🍉</div>
+
+<button onclick="spin()">SPIN</button>
+
+<p id="result"></p>
+
+<script>
+
+let money = 100
+
+function spin(){
+
+if(money <= 0){
+document.getElementById("result").innerText="انتهى الرصيد"
+return
+}
+
+money -= 10
+
+let items=["🍒","🍋","🍉","⭐","💎"]
+
+let a=items[Math.floor(Math.random()*items.length)]
+let b=items[Math.floor(Math.random()*items.length)]
+let c=items[Math.floor(Math.random()*items.length)]
+
+document.getElementById("slot").innerText=a+" "+b+" "+c
+
+if(a==b && b==c){
+
+money += 50
+
+document.getElementById("result").innerText="🎉 ربحت 50$"
+
+}else{
+
+document.getElementById("result").innerText="❌ خسرت"
+
+}
+
+document.getElementById("money").innerText=money
+
+}
+
+</script>
+
+</body>
+</html>
